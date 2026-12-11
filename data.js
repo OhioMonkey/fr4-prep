@@ -527,3 +527,172 @@ const CATEGORIES = [
     sheet: `<p>Default: <b>feminine</b> adj + ment: lente → lentement, heureuse → heureusement</p><p>Ends in a vowel: masculine + ment: poliment, vraiment</p>
 <p>-ent → <b>-emment</b> (évidemment) · -ant → <b>-amment</b> (constamment)</p><p>Exceptions: gentiment, précisément, énormément, profondément, brièvement, bien, mal</p>` },
 ];
+
+/* =================== EXTRA PROBLEMS (v2) =================== */
+BOOT_VERBS.push(
+  ["arranger", "ger"], ["encourager", "ger"], ["juger", "ger"], ["loger", "ger"], ["obliger", "ger"], ["diriger", "ger"], ["exiger", "ger"], ["interroger", "ger"],
+  ["menacer", "cer"], ["forcer", "cer"], ["renoncer", "cer"], ["tracer", "cer"], ["agacer", "cer"],
+  ["aboyer", "yer"], ["noyer", "yer"], ["renvoyer", "yer"], ["vouvoyer", "yer"],
+  ["semer", "e"], ["soulever", "e"], ["achever", "e"], ["geler", "e"], ["modeler", "e"],
+  ["céder", "é"], ["accélérer", "é"], ["régler", "é"], ["révéler", "é"], ["sécher", "é"], ["interpréter", "é"],
+  ["ficeler", "dbl"], ["étinceler", "dbl"]
+);
+const BOOT_SENT = [
+  ["Mes parents ___ une nouvelle voiture.", "acheter", 5], ["Nous ___ souvent en Europe.", "voyager", 3],
+  ["Je t'___ ce soir.", "appeler", 0], ["Tu ___ tes vieux papiers ?", "jeter", 1],
+  ["Nous ___ le cours à huit heures.", "commencer", 3], ["Elle ___ des messages à ses amies.", "envoyer", 2],
+  ["Vous ___ le thé ou le café ?", "préférer", 4], ["Ils ___ gagner le match.", "espérer", 5],
+  ["Je ___ ma chambre le samedi.", "nettoyer", 0], ["Nous ___ une pizza.", "partager", 3],
+  ["Le prof ___ la question.", "répéter", 2], ["Tu ___ ton chien au parc ?", "promener", 1],
+  ["Nous ___ nos cousins ce soir.", "appeler", 3], ["On ___ l'anniversaire de mamie.", "célébrer", 2],
+  ["Mes amis ___ toujours l'addition.", "payer", 5], ["Je ___ la main pour répondre.", "lever", 0],
+  ["Nous ___ d'avis.", "changer", 3], ["Vous ___ la balle.", "lancer", 4], ["Nous ___ vite.", "avancer", 3],
+  ["Les élèves ___ les mots difficiles.", "épeler", 5], ["Nous ___ dans le lac.", "nager", 3],
+  ["Elles ___ leurs livres dans le sac.", "ranger", 5], ["J'___ de faire du sport.", "essayer", 0],
+  ["Nous ___ bien les mots.", "prononcer", 3], ["Tu ___ ta sœur à l'école ?", "emmener", 1],
+  ["Ils ___ les ordures.", "jeter", 5], ["Elle ___ un cadeau pour sa mère.", "acheter", 2],
+  ["Vous ___ vos amis au café ?", "amener", 4], ["Nous ___ te voir bientôt.", "espérer", 3],
+  ["Ils ___ la musique pop.", "préférer", 5], ["Le chien du voisin ___ toute la nuit.", "aboyer", 2],
+  ["Nous ___ nos erreurs.", "corriger", 3], ["Tu ___ ton manteau ?", "enlever", 1],
+  ["Nous ___ les chaises autour de la table.", "placer", 3], ["Ils ___ un voyage au Japon.", "projeter", 5],
+  ["Je ___ mes amis à la fête.", "emmener", 0], ["Tu ___ toujours le dernier morceau !", "manger", 1],
+  ["Nous ___ notre équipe.", "encourager", 3], ["Vous ___ les fenêtres ?", "nettoyer", 4],
+  ["Elle ___ toujours le dessert.", "préférer", 2], ["Nous ___ nos grands-parents.", "appeler", 3],
+  ["Les enfants ___ des cailloux dans l'eau.", "jeter", 5], ["Il ___ le bon numéro.", "rappeler", 2],
+];
+const _buildBoot = buildBoot;
+CATEGORIES[0].build = function () {
+  const types = Object.fromEntries(BOOT_VERBS);
+  const extra = BOOT_SENT.map(([s, inf, i]) => {
+    const forms = conjER(inf, types[inf]);
+    return { q: s, tag: inf, answers: forms[i], full: s.replace("___", forms[i][0]), rule: BOOT_RULES[types[inf]] };
+  });
+  return [..._buildBoot(), ...extra];
+};
+
+IRR_SENT.push(
+  ["Mes grands-parents ___ très actifs.", "être", 5], ["Vous ___ d'où ?", "être", 4], ["Tu ___ sûr ?", "être", 1],
+  ["On ___ en avance.", "être", 2], ["Nous ___ un chat noir.", "avoir", 3], ["Elles ___ de bonnes notes.", "avoir", 5],
+  ["Tu ___ cours demain ?", "avoir", 1], ["Vous ___ du football ?", "faire", 4], ["Ils ___ leurs valises.", "faire", 5],
+  ["On ___ un pique-nique.", "faire", 2], ["Je ___ du piano.", "faire", 0], ["Vous ___ au marché ?", "aller", 4],
+  ["Ils ___ à la montagne.", "aller", 5], ["On ___ au restaurant ce soir.", "aller", 2], ["Nous ___ en ville.", "aller", 3],
+  ["Je ___ content de te voir.", "être", 0], ["J'___ deux sœurs.", "avoir", 0], ["Tu ___ à la boulangerie ?", "aller", 1]
+);
+IRR_CHOOSE.push(
+  ["Il ___ du vent aujourd'hui.", ["fait"], "Weather → faire."], ["Tu ___ soif ?", ["as"], "avoir soif."],
+  ["Nous ___ en ville cet après-midi.", ["allons"], "Going somewhere → aller."], ["Vous ___ américains ?", ["êtes"], "Nationality → être."],
+  ["Elles ___ de la danse.", ["font"], "faire de la danse."], ["Je ___ mal aux pieds.", ["ai"], "avoir mal à."],
+  ["Il ___ beaucoup de devoirs.", ["a"], "avoir des devoirs."], ["Ils ___ en train de jouer.", ["sont"], "être en train de."],
+  ["Tu ___ quoi ce soir ?", ["fais"], "faire quelque chose."], ["Je ___ au lit, bonne nuit !", ["vais"], "aller au lit."]
+);
+EXPR.push(
+  ["Il ___ gris aujourd'hui.", "fait", "il fait gris"], ["Tu ___ de la fièvre ?", "as", "avoir de la fièvre"],
+  ["Nous ___ du shopping.", "faisons", "faire du shopping"], ["Elle ___ les yeux bleus.", "a", "avoir les yeux…"],
+  ["Je ___ mon possible.", "fais", "faire de son mieux / son possible"], ["Ils ___ du mal à comprendre.", "ont", "avoir du mal à"],
+  ["Vous ___ la sieste ?", "faites", "faire la sieste"], ["On ___ rendez-vous à 5 h.", "a", "avoir rendez-vous"],
+  ["Elles ___ semblant de dormir.", "font", "faire semblant de"], ["J'___ l'habitude de me lever tôt.", "ai", "avoir l'habitude de"],
+  ["Tu ___ exprès ?", "fais", "faire exprès"], ["Nous ___ le temps.", "avons", "avoir le temps"],
+  ["Il ___ la tête.", "fait", "faire la tête"], ["Ça ___ peur !", "fait", "faire peur"],
+  ["Vous ___ l'air contents.", "avez", "avoir l'air"], ["Je ___ en colère.", "suis", "être en colère"],
+  ["Ils ___ en vacances en juillet.", "sont", "être en vacances"], ["Elle ___ pressée.", "est", "être pressé(e)"]
+);
+FP.push(
+  ["Je ___ un gâteau.", 0, "faire"], ["Nous ___ au cinéma.", 3, "aller"], ["Ils ___ leurs cousins.", 5, "appeler"],
+  ["Tu ___ à la fête ?", 1, "venir"], ["Elle ___ un message.", 2, "envoyer"], ["Vous ___ le train.", 4, "prendre"],
+  ["Mes amis ___ en retard.", 5, "arriver"], ["On ___ une pizza.", 2, "manger"], ["Je ___ ma chambre.", 0, "ranger"],
+  ["Nous ___ en France.", 3, "voyager"], ["Tu ___ la vérité ?", 1, "dire"], ["Il ___ ses clés.", 2, "chercher"]
+);
+FP_REFL.push(
+  ["Nous ___ tôt.", 3, "nous réveiller", "réveiller"], ["Je ___ les dents.", 0, "me brosser", "brosser"],
+  ["Ils ___ à la fête.", 5, "s'amuser", "amuser"], ["Tu ___ un peu.", 1, "te reposer", "reposer"]
+);
+QW.push(
+  ["___ est-ce que tu pars ? — Lundi.", ["Quand"], "Time → quand."], ["___ as-tu payé ? — 20 euros.", ["Combien"], "Price → combien."],
+  ["___ vient avec nous ?", ["Qui"], "Person as subject → qui."], ["___ dis-tu ?", ["Que"], "Thing, inversion → que."],
+  ["___ es-tu triste ?", ["Pourquoi"], "Reason → pourquoi."], ["___ se trouve la gare ?", ["Où"], "Place → où."],
+  ["___ trouves-tu ce film ?", ["Comment"], "Opinion: comment trouves-tu… ?"], ["___ de fois par semaine ?", ["Combien"], "combien de fois."],
+  ["___ est-ce que tu regardes ?", ["Qu'est-ce que"], "Thing, normal order → qu'est-ce que."], ["Chez ___ vas-tu ?", ["qui"], "Person after chez → qui."],
+  ["___ est-ce que tu invites ?", ["Qui"], "Person as object → qui (est-ce que)."], ["Avec ___ écris-tu ? — Avec un stylo.", ["quoi"], "Thing after avec → quoi."],
+  ["___ êtes-vous venus ? — En train.", ["Comment"], "Manner → comment."], ["Depuis ___ habites-tu ici ?", ["quand"], "depuis quand."],
+  ["___ t'intéresse ?", ["Qu'est-ce qui"], "Thing as subject → qu'est-ce qui."]
+);
+QL.push(
+  ["___ musique écoutes-tu ?", "Quelle", "musique: fem. → quelle."], ["___ film as-tu vu ?", "Quel", "film: masc. → quel."],
+  ["___ sont tes amis ?", "Quels", "amis: masc. pl. → quels."], ["___ chance !", "Quelle", "chance: fem. → quelle."],
+  ["Tu as deux sacs. ___ prends-tu ?", "Lequel", "Replaces sac → lequel."], ["Voici des jupes. ___ aimes-tu ?", "Lesquelles", "Replaces jupes → lesquelles."],
+  ["De ces deux équipes, ___ va gagner ?", "laquelle", "équipe: fem. → laquelle."], ["___ est la date aujourd'hui ?", "Quelle", "date: fem. → quelle."],
+  ["___ desserts veux-tu ?", "Quels", "desserts: masc. pl. → quels."], ["Parmi ces livres, ___ as-tu lus ?", "lesquels", "livres → lesquels."],
+  ["À ___ heure commence le film ?", "quelle", "heure: fem. → quelle."], ["___ temps ! Il fait si beau.", "Quel", "Exclamation, temps: masc. → quel."]
+);
+INV.push(
+  ["Vous parlez espagnol.", "Parlez-vous espagnol ?", "Verb-hyphen-pronoun."], ["Elle a un frère.", "A-t-elle un frère ?", "a + elle → a-t-elle."],
+  ["Il joue du piano.", "Joue-t-il du piano ?", "-e + il → -t-."], ["Tu fais du sport.", "Fais-tu du sport ?", "Verb-hyphen-pronoun."],
+  ["Elles sont fatiguées.", "Sont-elles fatiguées ?", "Ends in t → no extra -t-."], ["On part quand ?", "Quand part-on ?", "Ends in t → no extra -t-."],
+  ["Nous allons au parc.", "Allons-nous au parc ?", "Verb-hyphen-pronoun."], ["Il appelle sa mère.", "Appelle-t-il sa mère ?", "-e + il → -t-."],
+  ["Ta sœur habite ici.", "Ta sœur habite-t-elle ici ?", "Noun subject + elle with -t-."], ["Tu t'appelles comment ?", "Comment t'appelles-tu ?", "Pronoun before the verb, subject after."],
+  ["Elle va où ?", "Où va-t-elle ?", "Question word first, -t-."], ["Il mange quoi ?", "Que mange-t-il ?", "quoi → que in front with inversion."]
+);
+ADJ.push(
+  ["positif", "positive"], ["négatif", "négative"], ["impulsif", "impulsive"], ["original", "originale"], ["normal", "normale"],
+  ["spécial", "spéciale"], ["réel", "réelle"], ["exceptionnel", "exceptionnelle"], ["professionnel", "professionnelle"], ["parisien", "parisienne"],
+  ["coréen", "coréenne"], ["mexicain", "mexicaine"], ["chinois", "chinoise"], ["japonais", "japonaise"], ["breton", "bretonne"],
+  ["pareil", "pareille"], ["dangereux", "dangereuse"], ["délicieux", "délicieuse"], ["joyeux", "joyeuse"], ["merveilleux", "merveilleuse"],
+  ["affreux", "affreuse"], ["peureux", "peureuse"], ["précieux", "précieuse"], ["chanceux", "chanceuse"], ["rêveur", "rêveuse"],
+  ["moqueur", "moqueuse"], ["protecteur", "protectrice"], ["supérieur", "supérieure"], ["extérieur", "extérieure"], ["entier", "entière"],
+  ["régulier", "régulière"], ["familier", "familière"], ["coquet", "coquette"], ["sot", "sotte"], ["idiot", "idiote"], ["épuisé", "épuisée"],
+  ["sensible", "sensible"], ["drôle", "drôle"], ["blond", "blonde"], ["brun", "brune"], ["méchant", "méchante"], ["intelligent", "intelligente"]
+);
+["dangereux","joyeux","chanceux","rêveur","moqueur","peureux","coquet","idiot","sensible","drôle","blond","brun","méchant","intelligent","positif","négatif","impulsif","original","parisien","coréen","mexicain","chinois","japonais","breton","professionnel","épuisé"].forEach((a) => ADJ_PERSON.add(a));
+ADV.push(
+  ["entier", "entièrement"], ["régulier", "régulièrement"], ["joyeux", "joyeusement"], ["dangereux", "dangereusement"], ["exact", "exactement"],
+  ["parfait", "parfaitement"], ["total", "totalement"], ["réel", "réellement"], ["spécial", "spécialement"], ["normal", "normalement"],
+  ["actuel", "actuellement"], ["habituel", "habituellement"], ["sûr", "sûrement"], ["lourd", "lourdement"], ["fort", "fortement"],
+  ["long", "longuement"], ["nerveux", "nerveusement"], ["courageux", "courageusement"], ["sincère", "sincèrement"], ["triste", "tristement"],
+  ["calme", "calmement"], ["résolu", "résolument", "Ends in a vowel → masculine + -ment."], ["assidu", "assidûment", "Exception: assidu → assidûment (û)."],
+  ["aveugle", "aveuglément", "Exception: aveugle → aveuglément."], ["conforme", "conformément", "Exception: conforme → conformément."],
+  ["puissant", "puissamment", "-ant → -amment."], ["savant", "savamment", "-ant → -amment."], ["méchant", "méchamment", "-ant → -amment."],
+  ["indépendant", "indépendamment", "-ant → -amment."], ["conscient", "consciemment", "-ent → -emment."], ["négligent", "négligemment", "-ent → -emment."],
+  ["innocent", "innocemment", "-ent → -emment."], ["ardent", "ardemment", "-ent → -emment."], ["éloquent", "éloquemment", "-ent → -emment."],
+  ["discret", "discrètement"], ["secret", "secrètement"], ["vif", "vivement"], ["bref", "brièvement", "Exception: bref → brièvement."]
+);
+// dedupe ADV (bref was already there)
+for (let i = ADV.length - 1; i >= 0; i--) if (ADV.findIndex((x) => x[0] === ADV[i][0]) !== i) ADV.splice(i, 1);
+
+/* ---------------- Fix the mistake ---------------- */
+const FIX = [
+  ["Nous mangons au restaurant.", "mangeons", "-GER: nous mangeons."], ["Ils envoie des lettres.", "envoient", "ils → -ent: ils envoient."],
+  ["Tu prefères le thé ?", "préfères", "préférer keeps the first é: tu préfères."], ["Je jete mes vieux papiers.", "jette", "jeter doubles the t in the boot: je jette."],
+  ["Nous commencons à huit heures.", "commençons", "-CER: nous commençons."], ["Elle s'appele Julie.", ["appelle", "s'appelle"], "appeler doubles the l: elle s'appelle."],
+  ["Vous faisez du bruit.", "faites", "faire: vous faites."], ["Elle s'est levé tôt.", "levée", "Reflexive PC agrees with elle: levée."],
+  ["Ils se sont parlés hier.", "parlé", "parler à → no agreement."], ["Ma sœur est très sportif.", "sportive", "-if → -ive."],
+  ["Cette robe est blanc.", "blanche", "blanc → blanche."], ["Il parle évidament trop.", "évidemment", "évident → évidemment."],
+  ["Elle conduit lentment.", "lentement", "Feminine + ment: lentement."], ["Quel chanson préfères-tu ?", "quelle", "chanson is feminine → quelle."],
+  ["Lequel de ces filles est ta sœur ?", "laquelle", "filles → laquelle."], ["Va-il au cinéma ?", "va-t-il", "Vowel + vowel → -t-."],
+  ["J'achete du pain.", "achète", "acheter: j'achète."], ["Nous voyagons souvent.", "voyageons", "-GER: nous voyageons."],
+  ["Nous appellons nos amis.", "appelons", "Nous keeps one l: nous appelons."], ["Vous jettez vos déchets.", "jetez", "Vous keeps one t: vous jetez."],
+  ["Je nettoye ma chambre.", "nettoie", "-YER: je nettoie."], ["Elles achetent des fleurs.", "achètent", "Boot: ils/elles achètent."],
+  ["Nous préfèrons la plage.", "préférons", "Nous keeps é: nous préférons."], ["Ils faisent du ski.", "font", "faire: ils font."],
+  ["Nous allez au cinéma.", "allons", "aller: nous allons."], ["Tu est en retard.", "es", "être: tu es."],
+  ["J'ai froid, il est froid dehors.", "fait", "Weather → il fait froid."], ["Mes amies sont très heureux.", "heureuses", "Fem. plural: heureuses."],
+  ["Ma grand-mère est vieux.", "vieille", "vieux → vieille."], ["Elle parle gentillement.", "gentiment", "Exception: gentiment."],
+  ["Il répond poliement.", "poliment", "Ends in a vowel → poli + ment."], ["Ils travaillent constament.", "constamment", "-ant → -amment."],
+  ["Ou habites-tu ?", "où", "Place → où (accent)."], ["Combien des frères as-tu ?", "de", "combien de + noun."],
+  ["Quels heure est-il ?", "quelle", "heure: fem. sing. → quelle."], ["Elles se sont levé tard.", "levées", "Agrees with elles: levées."],
+  ["Je me lêve à sept heures.", "lève", "Accent grave: je me lève."], ["Tu te appelles comment ?", ["t'appelles", "t'"], "te → t' before a vowel."],
+  ["C'est une fille très discrette.", "discrète", "Exception: discret → discrète."], ["Mes cousines sont italiens.", "italiennes", "Fem. plural: italiennes."],
+  ["Nous espèrons gagner.", "espérons", "Nous keeps é: nous espérons."], ["Elle répete la question.", "répète", "Boot: elle répète."],
+  ["Ils se sont lavés les mains.", "lavé", "Direct object after (les mains) → no agreement."], ["Parle-elle français ?", "parle-t-elle", "Vowel + vowel → -t-."],
+  ["Est-ce que il vient ?", ["qu'il", "est-ce qu'il"], "Est-ce qu' before a vowel."], ["Vous vous êtes amusé, les filles ?", "amusées", "Vous = les filles → amusées."],
+  ["Ils avont un chien.", "ont", "avoir: ils ont."], ["Il fait la cuisine et il fait faim.", "a", "avoir faim: il a faim."],
+  ["Elles vont faire du vélo et elles vont nagent.", "nager", "Futur proche: aller + infinitive."],
+];
+function buildFix() {
+  return FIX.map(([s, a, r]) => {
+    const ans = Array.isArray(a) ? a : [a];
+    return { q: s, tag: "corrige l'erreur", answers: ans, full: "→ " + ans[0], rule: r, long: false };
+  });
+}
+CATEGORIES.push({
+  id: "fix", name: "Fix the mistake", sub: "spot it, type the fix", exam: "All parts", icon: "🕵️", color: "#ff9f43", build: buildFix,
+  sheet: `<p>Each sentence has <b>one</b> mistake. Type the corrected word.</p><p>Usual suspects: missing accents, boot-verb spelling, -ent endings, agreement, -t- in inversion.</p>`,
+});
